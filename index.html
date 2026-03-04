@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔷 Grund·Fest – Die Struktur des Beruhens</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Georgia', 'Times New Roman', serif;
+        }
+        body {
+            background: #1f2c3a;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            margin: 0;
+        }
+        /* Hauptcontainer mit Platz für das seitliche Menü */
+        .app-wrapper {
+            display: flex;
+            max-width: 1300px;
+            width: 100%;
+            gap: 16px;
+            align-items: flex-start;
+        }
+        /* Inhaltsverzeichnis – immer sichtbar, anwählbar */
+        .inhalts-nav {
+            flex: 0 0 240px;
+            background: #2e3b4a;
+            border: 3px solid #b59563;
+            border-radius: 40px;
+            padding: 24px 12px;
+            color: #f0e2ce;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.6);
+            position: sticky;
+            top: 20px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .inhalts-nav h3 {
+            text-align: center;
+            margin: 0 0 20px 0;
+            font-size: 1.7rem;
+            border-bottom: 2px solid #b59563;
+            padding-bottom: 10px;
+            color: #f3ddb2;
+            letter-spacing: 2px;
+        }
+        .inhalts-nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .inhalts-nav li {
+            margin-bottom: 8px;
+        }
+        .inhalts-nav button {
+            width: 100%;
+            background: #4a5b6e;
+            border: 2px solid #9e8b5f;
+            color: #f0e2ce;
+            padding: 10px 12px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-align: left;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 4px 0 #3a4757;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .inhalts-nav button:hover {
+            background: #5d7087;
+            border-color: #b59563;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #3a4757;
+        }
+        .inhalts-nav button:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #3a4757;
+        }
+        .nav-aktuell {
+            background: #b59563 !important;
+            color: #1f2c3a !important;
+            font-weight: bold;
+            border-color: #e2bc8b !important;
+            box-shadow: 0 4px 0 #7e623f !important;
+        }
+        .container {
+            flex: 1;
+            min-width: 0; /* damit Flex nicht überläuft */
+            background: #f5efe3;
+            border-radius: 48px;
+            box-shadow: 0 30px 50px rgba(0,0,0,0.8);
+            overflow: hidden;
+            border: 3px solid #8f7b5c;
+        }
+        /* Restliche Styles unverändert (alle Klassen bleiben gleich) */
+        .header {
+            background: #3e4a5b;
+            padding: 28px 32px 16px;
+            color: #f0e2ce;
+            border-bottom: 4px solid #b59563;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 2.8rem;
+            font-weight: 400;
+            letter-spacing: 4px;
+            text-shadow: 3px 3px 0 #1f2a35;
+        }
+        .header h1 span {
+            font-style: italic;
+            color: #f3ddb2;
+        }
+        .header .stand {
+            font-size: 1.1rem;
+            background: #5a6a7e;
+            display: inline-block;
+            padding: 8px 24px;
+            border-radius: 40px;
+            margin-top: 18px;
+            border: 1px solid #e2bc8b;
+        }
+        .hauptteil {
+            padding: 32px 36px;
+            background: #fefaf0;
+        }
+        .lehr-text {
+            background: #dcd2c0;
+            border-radius: 40px 40px 40px 10px;
+            padding: 26px 32px;
+            font-size: 1.2rem;
+            line-height: 1.7;
+            color: #1a2532;
+            border: 1px solid #b69e7c;
+            margin-bottom: 24px;
+            box-shadow: inset 0 2px 5px #b6a187, 0 6px 0 #7e6c51;
+        }
+        .aufgabe {
+            background: #cfc4b0;
+            border-left: 8px solid #4d6278;
+            padding: 18px 28px;
+            border-radius: 30px;
+            color: #1d2a3c;
+            font-size: 1.2rem;
+            margin: 16px 0 28px;
+            font-weight: 500;
+        }
+        .pruef-box {
+            background: #d9cbad;
+            border: 4px solid #9e8b5f;
+            border-radius: 40px;
+            padding: 24px 32px;
+            margin: 30px 0;
+            font-size: 1.2rem;
+            color: #1d2a3c;
+            box-shadow: 0 8px 0 #6b5d41;
+        }
+        .pruef-box h3 {
+            margin: 0 0 12px 0;
+            color: #2b4057;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+        .timer-box {
+            background: #4d6278;
+            color: white;
+            font-size: 2rem;
+            text-align: center;
+            padding: 15px;
+            border-radius: 50px;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+        .zurueck-btn {
+            background: #8f7b5c;
+            border: none;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 40px;
+            font-size: 1rem;
+            cursor: pointer;
+            border: 1px solid #5d4e38;
+            transition: 0.2s;
+            margin-right: 10px;
+        }
+        .zurueck-btn:hover {
+            background: #b09a78;
+        }
+        .begriff-hervorgehoben {
+            font-weight: 700;
+            color: #2b4d5e;
+            background: #e3d5bf;
+            padding: 2px 8px;
+            border-radius: 20px;
+            border: 1px solid #8f7b5c;
+            cursor: help;
+        }
+        .illustration {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0 30px;
+        }
+        .schachbrett {
+            display: grid;
+            grid-template-columns: repeat(8, 35px);
+            grid-template-rows: repeat(8, 35px);
+            gap: 2px;
+            background: #8b5a2b;
+            padding: 8px;
+            border-radius: 12px;
+            border: 4px solid #5d3e1e;
+        }
+        .feld {
+            width: 35px;
+            height: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        .feld.hell {
+            background: #f0d9b5;
+        }
+        .feld.dunkel {
+            background: #b58863;
+        }
+        .laufer-symbol {
+            color: #2c2c2c;
+            text-shadow: 1px 1px 0 white;
+        }
+        .kette {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            margin: 20px 0;
+            font-size: 1.3rem;
+        }
+        .kette .glied {
+            background: #e6d9c4;
+            border: 2px solid #8f7b5c;
+            border-radius: 50px;
+            padding: 10px 25px;
+            width: fit-content;
+        }
+        .kette .pfeil {
+            font-size: 2rem;
+            color: #4d6278;
+        }
+        .abstrakt-box {
+            background: #e6d9c4;
+            border: 3px solid #4d6278;
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+            font-size: 1.3rem;
+        }
+        .abstrakt-box .pfeil {
+            font-size: 2.5rem;
+            color: #4d6278;
+            margin: 10px 0;
+        }
+        .beispiel-box {
+            background: #e6d9c4;
+            border: 3px solid #8f7b5c;
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+            font-size: 1.2rem;
+            border-left: 8px solid #4d6278;
+        }
+        .test-box {
+            background: #d9cbad;
+            border: 4px solid #6d5d45;
+            border-radius: 40px;
+            padding: 24px;
+            margin: 20px 0;
+        }
+        .test-frage {
+            font-weight: bold;
+            margin: 20px 0 10px;
+            padding-top: 10px;
+            border-top: 2px dashed #8f7b5c;
+        }
+        .test-option {
+            margin: 8px 0 8px 25px;
+        }
+        .test-option label {
+            margin-left: 10px;
+            cursor: pointer;
+        }
+        .test-option input {
+            cursor: pointer;
+            transform: scale(1.2);
+        }
+        .test-button {
+            background: #6a7e9a;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            margin: 30px 0 20px;
+            display: block;
+            width: fit-content;
+        }
+        .test-button:hover {
+            background: #8199b9;
+        }
+        .test-ergebnis {
+            background: #ede3d1;
+            padding: 20px;
+            border-radius: 30px;
+            margin-top: 20px;
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+        .wiederholung-box {
+            background: #e6d9c4;
+            border: 4px solid #b59563;
+            border-radius: 40px;
+            padding: 25px;
+            margin: 30px 0;
+        }
+        .wiederholung-box h3 {
+            color: #2b4057;
+            margin-top: 0;
+        }
+        .wiederholung-box ul {
+            columns: 2;
+            list-style-type: none;
+            padding: 0;
+        }
+        .wiederholung-box li {
+            margin-bottom: 10px;
+            padding-left: 24px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="%234d6278"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>') left center no-repeat;
+        }
+        .denker-portrait {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin: 20px 0;
+            background: #e6d9c4;
+            padding: 20px;
+            border-radius: 40px;
+            border: 2px solid #8f7b5c;
+        }
+        .denker-icon {
+            font-size: 3rem;
+            background: #4d6278;
+            color: white;
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+        .regress-box {
+            background: #e6d9c4;
+            border: 3px solid #8f7b5c;
+            border-radius: 20px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+            font-size: 1.2rem;
+        }
+        .regress-box .pfeil {
+            font-size: 2rem;
+            color: #4d6278;
+            margin: 5px 0;
+        }
+        .universum-kette {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+            margin: 20px 0;
+            font-size: 1.5rem;
+        }
+        .optionen {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin: 20px 0 20px;
+        }
+        .option-btn {
+            background: #e6d9c4;
+            border: 2px solid #917f63;
+            border-radius: 50px;
+            padding: 16px 26px;
+            font-size: 1.15rem;
+            text-align: left;
+            color: #1f2937;
+            cursor: pointer;
+            transition: all 0.15s;
+            box-shadow: 0 5px 0 #716145;
+        }
+        .option-btn:hover:not(:disabled) {
+            background: #f1e6d4;
+            border-color: #a38f6f;
+            transform: translateY(-2px);
+            box-shadow: 0 7px 0 #716145;
+        }
+        .option-btn:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #716145;
+        }
+        .option-btn:disabled {
+            opacity: 0.6;
+            cursor: default;
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #716145;
+        }
+        .rueckmeldung {
+            background: #ded3bd;
+            border-radius: 32px;
+            padding: 22px 30px;
+            margin: 28px 0 18px;
+            border: 2px solid #a59171;
+            color: #202e40;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            min-height: 100px;
+        }
+        .glossar-box {
+            background: #e6ddce;
+            border-radius: 32px;
+            padding: 18px 24px;
+            margin: 20px 0 10px;
+            border: 2px dashed #8d7a5a;
+        }
+        .glossar-box h4 {
+            margin: 0 0 12px 0;
+            color: #2b3b4f;
+            font-weight: 600;
+        }
+        .glossar-eintrag {
+            margin-bottom: 10px;
+            font-size: 1rem;
+            border-bottom: 1px solid #bba88b;
+            padding-bottom: 6px;
+        }
+        .glossar-eintrag strong {
+            color: #2b4057;
+            background: #cfc1a8;
+            padding: 3px 10px;
+            border-radius: 30px;
+            margin-right: 12px;
+        }
+        .steuerung {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            margin-top: 24px;
+            flex-wrap: wrap;
+        }
+        .weiter-btn {
+            background: #6a7e9a;
+            border: none;
+            color: white;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            border: 1px solid #3f4d62;
+            transition: 0.2s;
+        }
+        .weiter-btn:hover {
+            background: #8199b9;
+        }
+        .reset-btn {
+            background: #6d5c48;
+            border: none;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            border: 1px solid #4d3f30;
+        }
+        .reset-btn:hover {
+            background: #8f7b63;
+        }
+        .lernziele-box {
+            background: #cfc4b0;
+            border-radius: 32px;
+            padding: 24px 30px;
+            margin: 20px 0;
+            border: 3px solid #6d5d45;
+        }
+        .lernziele-box h3 {
+            margin: 0 0 16px 0;
+            color: #2b3b4f;
+        }
+        .lernziele-box ul {
+            columns: 2;
+            list-style-type: none;
+            padding: 0;
+        }
+        .lernziele-box li {
+            margin-bottom: 10px;
+            padding-left: 24px;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="%234d6278"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg>') left center no-repeat;
+        }
+        .footer {
+            text-align: center;
+            padding: 20px 28px 28px;
+        }
+        /* kleiner Scrollbar für nav */
+        .inhalts-nav::-webkit-scrollbar {
+            width: 8px;
+            background: #2e3b4a;
+        }
+        .inhalts-nav::-webkit-scrollbar-thumb {
+            background: #b59563;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+<div class="app-wrapper">
+    <!-- Inhaltsverzeichnis links -->
+    <nav class="inhalts-nav" id="inhaltsNav">
+        <h3>📋 Szenen</h3>
+        <ul id="szenenListe">
+            <!-- wird per JS dynamisch befüllt -->
+        </ul>
+    </nav>
+
+    <!-- Hauptcontainer (identisch wie vorher, nur ohne eigenes body) -->
+    <div id="spielWurzel" class="container"></div>
+</div>
+
+<script>
+    (function() {
+        // ---------------- GLOSSAR ---------------- (unverändert)
+        const glossar = {
+            grounding: { name: 'Grounding', def: 'Die Beziehung des Beruhens: X ist in Y gegroundet = X besteht, WEIL Y besteht. Y ist der metaphysische Grund für X.' },
+            fundament: { name: 'Fundament', def: 'Das, was nicht in etwas anderem gegroundet ist, wohl aber alles andere in ihm. Der letzte Grund.' },
+            asymmetrie: { name: 'Asymmetrie', def: 'Grounding ist immer einseitig. Wenn A in B gegroundet ist, kann B nicht in A gegroundet sein.' },
+            transitiv: { name: 'Transitivität', def: 'Wenn A in B gegroundet ist und B in C, dann ist A in C gegroundet. Der Grund überträgt sich.' },
+            kontingent: { name: 'kontingent', def: 'Etwas, das auch anders sein könnte – es ist nicht notwendig. Beispiel: Verkehrsregeln. In der Metaphysik gelten mathematische Wahrheiten wie 2+2=4 als notwendig.' },
+            notwendig: { name: 'notwendig', def: 'Etwas, das nicht anders sein kann – es muss so sein. 2+2=4 ist notwendig. Bei notwendigen Dingen stellt sich die Frage "Warum ist es so?" nicht.' },
+            autonom: { name: 'autonom', def: 'Ein Faktum, das nicht weiter gegroundet werden muss, weil es in sich selbst ruht.' },
+            theismus: { name: 'Theismus', def: 'Die Auffassung, dass das Fundament ein notwendiges Wesen (Gott) ist, in dem alles Kontingente gegroundet ist. Vertreter: Thomas von Aquin, Leibniz, Al-Ghazali.' },
+            naturalismus: { name: 'Naturalismus', def: 'Die Auffassung, dass die Welt (Naturgesetze, Materie) selbst das Fundament ist. Vertreter: David Hume, viele moderne Wissenschaftsphilosophen.' },
+            agnostizismus: { name: 'Agnostizismus', def: 'Die Haltung, dass wir nicht wissen können, ob es ein Fundament gibt oder was es ist. Vertreter: Thomas Henry Huxley, Bertrand Russell.' },
+            regress: { name: 'Regress', def: 'Eine unendliche Kette von Gründen, die nie zu einem Ende kommt. Jeder Grund verweist auf einen weiteren Grund.' },
+            zirkel: { name: 'Zirkel', def: 'Eine besondere Form des Regresses, bei der die Begründung im Kreis läuft und zu ihrem Ausgangspunkt zurückkehrt.' },
+            relatum: { name: 'Relatum', def: 'Die Dinge, zwischen denen eine Beziehung besteht. Im Grounding sind das die Relata: das Begründete und der Grund.' }
+        };
+
+        // ---------------- ABSCHLUSSTEST (identisch) ----------------
+        const abschlussTest = {
+            fragen: [
+                {
+                    frage: 'Was ist mit "Grounding" gemeint?',
+                    optionen: [
+                        'Eine Ursache-Wirkung-Beziehung zwischen Ereignissen',
+                        'Eine Beziehung des Beruhens: X besteht, WEIL Y besteht',
+                        'Eine zeitliche Abfolge von Gründen',
+                        'Eine logische Folgerung in einem Argument'
+                    ],
+                    richtig: 1
+                },
+                {
+                    frage: 'Welche Eigenschaft hat Grounding?',
+                    optionen: [
+                        'Symmetrie',
+                        'Asymmetrie',
+                        'Reziprozität',
+                        'Zirkularität'
+                    ],
+                    richtig: 1
+                },
+                {
+                    frage: 'Was besagt die Asymmetrie des Grounding?',
+                    optionen: [
+                        'Wenn A in B gegroundet ist, kann B in A gegroundet sein',
+                        'Wenn A in B gegroundet ist, kann B nicht in A gegroundet sein',
+                        'Grounding ist immer umkehrbar',
+                        'A und B grounden sich gegenseitig'
+                    ],
+                    richtig: 1
+                },
+                {
+                    frage: 'Ein Schachzug ist in den Schachregeln gegroundet. Die Schachregeln sind in der Turnierordnung gegroundet. Was folgt daraus?',
+                    optionen: [
+                        'Der Schachzug ist in der Turnierordnung gegroundet (Transitivität)',
+                        'Die Turnierordnung ist im Schachzug gegroundet',
+                        'Es folgt nichts – die Beziehungen sind unabhängig',
+                        'Der Schachzug groundet die Schachregeln'
+                    ],
+                    richtig: 0
+                },
+                {
+                    frage: 'Was sind "Relata" in einer Grounding-Kette?',
+                    optionen: [
+                        'Die Beziehungen zwischen den Gliedern',
+                        'Die Glieder der Kette selbst (das Begründete und der Grund)',
+                        'Die Eigenschaften der Kette',
+                        'Die Lücken in der Kette'
+                    ],
+                    richtig: 1
+                },
+                {
+                    frage: 'Was bedeutet es, dass etwas "kontingent" ist?',
+                    optionen: [
+                        'Es muss notwendig so sein',
+                        'Es könnte auch anders sein',
+                        'Es ist autonom',
+                        'Es ist unerklärbar'
+                    ],
+                    richtig: 1
+                },
+                {
+                    frage: 'Was ist ein unendlicher Regress?',
+                    optionen: [
+                        'Eine Kette, die zu ihrem Anfang zurückkehrt',
+                        'Eine Kette von Gründen, die nie endet',
+                        'Ein einzelner, nicht weiter begründeter Grund',
+                        'Eine Grounding-Beziehung ohne Relata'
+                    ],
+                    richtig: 1
+                },
+                {
+                    frage: 'Was ist ein Zirkel?',
+                    optionen: [
+                        'Eine endlose Kette von Gründen',
+                        'Eine Begründung, die zu ihrem Ausgangspunkt zurückkehrt',
+                        'Ein notwendiges Fundament',
+                        'Eine kontingente Tatsache'
+                    ],
+                    richtig: 1
+                },
+                {
+                    frage: 'Was ist die Position des Theismus bezüglich des Fundaments?',
+                    optionen: [
+                        'Die Welt selbst ist das letzte Fundament',
+                        'Ein notwendiges Wesen (Gott) ist das Fundament',
+                        'Wir können das Fundament nicht erkennen',
+                        'Es gibt kein Fundament'
+                    ],
+                    richtig: 1
+                },
+                {
+                    frage: 'Was ist die Position des Naturalismus?',
+                    optionen: [
+                        'Die Welt mit ihren Gesetzen ist das letzte Fundament',
+                        'Gott ist das Fundament',
+                        'Die Frage nach dem Fundament ist offen',
+                        'Alles ist kontingent'
+                    ],
+                    richtig: 0
+                },
+                {
+                    frage: 'Was ist die Position des Agnostizismus?',
+                    optionen: [
+                        'Gott ist das Fundament',
+                        'Die Welt ist das Fundament',
+                        'Wir können nicht wissen, ob es ein Fundament gibt oder was es ist',
+                        'Es gibt kein Fundament'
+                    ],
+                    richtig: 2
+                },
+                {
+                    frage: 'Warum kann ein kontingentes Relatum nicht das letzte Fundament sein?',
+                    optionen: [
+                        'Weil es zu viele gibt',
+                        'Weil es selbst nach einem Grund verlangt',
+                        'Weil es notwendig ist',
+                        'Weil es sich selbst groundet'
+                    ],
+                    richtig: 1
+                }
+            ]
+        };
+
+        // ---------------- SZENEN (identisch) ----------------
+        const szenen = [
+            { id: 0, typ: 'info', titel: 'Auftakt', text: 'Willkommen. Wir untersuchen, warum Dinge gelten oder bestehen. Nicht ihre Ursache interessiert uns, sondern ihr Grund: das, worauf sie beruhen. Philosophen nennen diese Beziehung <span class="begriff-hervorgehoben" title="Grounding">Grounding</span>. Sie ist überall: Ein Zug gilt wegen der Regeln. Ein Gedanke besteht wegen des Gehirns. Eine Rechnung stimmt wegen der Mathematik. Wir werden diese Struktur gemeinsam erarbeiten. Am Ende wirst du gefragt: Was ist das letzte <span class="begriff-hervorgehoben" title="Fundament">Fundament</span>?', aufgabe: 'Lass uns mit einem einfachen Beispiel beginnen.', next: 1, glossar: ['grounding','fundament'] },
+            { id: 1, typ: 'info', titel: 'Lektion 1', text: 'Stell dir eine Schachpartie vor. Ein Läufer zieht diagonal. Warum IST dieser Zug gültig? Die Antwort liegt nicht im Spieler, der die Figur bewegt (das wäre eine Ursache). Sondern: Der Zug IST gültig, WEIL es die Schachregeln so vorsehen. Die Regel ist der Grund für die Gültigkeit des Zuges.', illustration: function() { return `<div class="illustration"><div class="schachbrett">${(() => { let brett = ''; for (let r = 0; r < 8; r++) { for (let c = 0; c < 8; c++) { const hell = (r + c) % 2 === 0; let fig = ''; if (r === 3 && c === 4) fig = '♝'; brett += `<div class="feld ${hell ? 'hell' : 'dunkel'}"><span class="laufer-symbol">${fig}</span></div>`; } } return brett; })()}</div></div>`; }, aufgabe: 'Teste dein Verständnis mit einem anderen Spiel.', next: 2, glossar: ['grounding'] },
+            { id: 2, typ: 'frage', titel: 'Frage 1', text: 'In Monopoly darf man, wenn man eine Straße gekauft hat, später Häuser darauf bauen. Warum IST das erlaubt?', illustration: function() { return `<div style="font-size:3rem; text-align:center;">🏠 🎲 🏨</div>`; }, aufgabe: 'Wende das Prinzip aus dem Schachbeispiel an.', optionen: [ { text: 'Weil der Spieler genug Geld dafür hat.', feedback: '❌ Das ist eine Bedingung, aber kein Grund der Gültigkeit.', falsch: true }, { text: 'Weil die Monopoly-Regeln das so vorsehen.', feedback: '✅', richtig: true }, { text: 'Ich bin unsicher.', feedback: '💡 Denk an das Schachbeispiel: Was war dort der Grund für die Gültigkeit?', unsicher: true } ], next: 3, glossar: ['grounding'] },
+            { id: 3, typ: 'info', titel: 'Lektion 2', text: 'Grounding ist immer einseitig – <span class="begriff-hervorgehoben">asymmetrisch</span>. Die Regeln sind der Grund für den Zug, aber der Zug ist nicht der Grund für die Regeln.', illustration: function() { return `<div class="abstrakt-box"><div>Regeln</div><div class="pfeil">⬇️</div><div>Zug</div><div style="margin-top:15px;">🔒 Nicht umkehrbar!</div></div>`; }, aufgabe: 'Überprüfen wir das an einem Beispiel.', next: 4, glossar: ['asymmetrie'] },
+            { id: 4, typ: 'frage', titel: 'Übung: Asymmetrie', text: 'Ein Fußballspieler schießt ein Tor. Der Schiedsrichter erkennt das Tor an, WEIL es die Fußballregeln so vorsehen. Beurteile die Behauptung: "Die Fußballregeln gelten, WEIL es Tore gibt."', aufgabe: 'Ist diese Behauptung mit der Asymmetrie vereinbar?', optionen: [ { text: 'Ja, die Regeln wurden erfunden, um Tore zu ermöglichen.', feedback: '❌ Das ist eine historische Erklärung, keine Grounding-Relation.', falsch: true }, { text: 'Nein, die Regeln sind der Grund für das Tor – nicht umgekehrt.', feedback: '✅', richtig: true }, { text: 'Ich bin unsicher.', feedback: '💡 Kann es ein Tor geben, wenn es keine Fußballregeln gibt?', unsicher: true } ], next: 5, glossar: ['asymmetrie'] },
+            { id: 5, typ: 'info', titel: 'Lektion 3', text: 'Grounding ist auch <span class="begriff-hervorgehoben">transitiv</span>. Das bedeutet: Wenn A in B gegroundet ist und B in C, dann ist A auch in C gegroundet. Der Grund überträgt sich.', illustration: function() { return `<div class="abstrakt-box"><div>A</div><div class="pfeil">⬇️</div><div>B</div><div class="pfeil">⬇️</div><div>C</div><div style="margin-top:15px;">A → B → C  ⇒  A → C</div></div>`; }, aufgabe: 'Sehen wir uns ein konkretes Beispiel an.', next: 6, glossar: ['transitiv'] },
+            { id: 6, typ: 'info', titel: 'Beispiel: Schulregeln', text: 'Stell dir vor, in deiner Schule gilt: "Handys sind im Unterricht verboten" (A). Diese Regel ist in der Schulordnung (B) festgelegt. Die Schulordnung wiederum ist im Schulgesetz (C) gegroundet, das vom Bildungsministerium erlassen wurde.<br><br>Das Handyverbot (A) ist in der Schulordnung (B) gegroundet.<br>Die Schulordnung (B) ist im Schulgesetz (C) gegroundet.<br>Also ist das Handyverbot (A) auch im Schulgesetz (C) gegroundet.', aufgabe: 'Jetzt eine knifflige Übung.', next: 7, glossar: ['transitiv'] },
+            { id: 7, typ: 'frage', titel: 'Übung: Lücke in der Kette', text: 'Wir haben: Das Handyverbot (A) ist in der Schulordnung (B) gegroundet. Die Schulordnung (B) ist in etwas (X) gegroundet, und dieses X ist im Schulgesetz (C) gegroundet. Was könnte X sinnvollerweise sein?', illustration: function() { return `<div class="kette"><div class="glied">A: Handyverbot</div><div class="pfeil">⬇️</div><div class="glied">B: Schulordnung</div><div class="pfeil">⬇️</div><div class="glied">X: ???</div><div class="pfeil">⬇️</div><div class="glied">C: Schulgesetz</div></div>`; }, aufgabe: 'Wähle die sinnvollste Ergänzung.', optionen: [ { text: 'Der Beschluss der Schulkonferenz', feedback: '✅ Das ist sinnvoll: Die Schulordnung wurde von der Schulkonferenz beschlossen, die dazu durch das Schulgesetz ermächtigt ist.', richtig: true }, { text: 'Der einzelne Lehrer, der das Verbot durchsetzt', feedback: '❌ Der Lehrer führt aus, aber er ist nicht der Grund für die Regel.', falsch: true }, { text: 'Die Eltern, die Handys störend finden', feedback: '❌ Das ist eine Meinung, aber keine institutionelle Grundlage.', falsch: true } ], next: 8, glossar: ['transitiv'] },
+            { id: 8, typ: 'info', titel: 'Lektion 4', text: 'Die Glieder einer Kette nennt man <span class="begriff-hervorgehoben">Relata</span>. Sie können ganz verschieden sein: konkrete Dinge, Regeln, Beschlüsse, Gesetze, Prinzipien. Nicht jedes Relatum passt zu jedem – die Beziehung muss sinnvoll sein.', aufgabe: 'Jetzt eine Diskussion zu den verschiedenen Typen.', next: 9, glossar: ['relatum'] },
+            { id: 9, typ: 'diskussion', titel: 'Diskussion', text: 'Denkt an ein alltägliches Beispiel: Die Regel "Im Kino muss man leise sein".', diskussion: { frage: 'Könnte diese Regel in etwas anderem gegroundet sein als in der Hausordnung des Kinos? Zum Beispiel in der Rücksichtnahme auf andere? Oder im Gesetz? Begründet eure Meinung.', hinweis: 'Diskutiert 3 Minuten mit eurem Nachbarn. Notiert eure Überlegungen.' }, timer: 180, next: 10, glossar: ['relatum'] },
+            { id: 10, typ: 'test', titel: 'Mini-Test 1', text: 'Beantworte die folgenden Fragen, um dein Verständnis zu prüfen.', test: { fragen: [ { frage: 'Was bedeutet "Grounding"?', optionen: ['Eine Ursache-Wirkung-Beziehung','Eine Beziehung des Beruhens (X besteht, WEIL Y besteht)','Eine zeitliche Abfolge'], richtig: 1 }, { frage: 'Was besagt die Asymmetrie?', optionen: ['Grounding kann in beide Richtungen wirken','Wenn A in B gegroundet ist, kann B nicht in A gegroundet sein','Grounding ist immer symmetrisch'], richtig: 1 }, { frage: 'Was bedeutet Transitivität?', optionen: ['Wenn A in B und B in C, dann A in C','Gründe können keine Ketten bilden','A ist immer in sich selbst gegroundet'], richtig: 0 } ] }, next: 11, glossar: ['grounding','asymmetrie','transitiv'] },
+            { id: 11, typ: 'info', titel: 'Lektion 5', text: 'Wenn wir das letzte Fundament suchen, kann uns die Transitivität helfen. So können wir lange Ketten bilden: Ein Zug ist in Regeln gegroundet, Regeln in einer Schulordnung, diese in einem Gesetz, Gesetze in der Verfassung, die Verfassung in ...? Die Frage ist: Wo endet die Kette? Gibt es etwas, das nicht weiter auf etwas anderem beruht?', illustration: function() { return `<div class="kette"><div class="glied">Handyverbot</div><div class="pfeil">⬇️</div><div class="glied">Schulordnung</div><div class="pfeil">⬇️</div><div class="glied">Schulkonferenz</div><div class="pfeil">⬇️</div><div class="glied">Schulgesetz</div><div class="pfeil">⬇️</div><div class="glied">Verfassung</div><div class="pfeil">⬇️</div><div class="glied">??? Fundament ???</div></div>`; }, aufgabe: 'Weiter gehts mit einer wichtigen Unterscheidung.', next: 12, glossar: ['fundament'] },
+            { id: 12, typ: 'info', titel: 'Lektion 6', text: 'Um nach dem Fundament zu suchen, unterscheidet die Metaphysik zwei wichtige Eigenschaften von Relata:<br><br><span class="begriff-hervorgehoben">Kontingent</span>: Etwas, das auch anders sein könnte. Beispiel: Schachregeln (es gibt Varianten), Schulordnungen (verschiedene Schulen), Modetrends. Bei kontingenten Dingen fragt man zu Recht: "Warum ist es SO und nicht ANDERS?" – diese Frage verlangt nach einem Grund.<br><br><span class="begriff-hervorgehoben">Notwendig</span>: Etwas, das nicht anders sein kann. In der Metaphysik gelten mathematische Wahrheiten wie 2+2=4 als notwendig – sie können nicht anders sein. Auch logische Prinzipien (Satz vom Widerspruch) werden oft als notwendig angesehen. Hier stellt sich die Frage "Warum?" nicht in gleicher Weise. Manche Philosophen sagen: Notwendige Wahrheiten könnten in sich selbst ruhen (<span class="begriff-hervorgehoben">autonom</span> sein).', aufgabe: 'Teste dein Verständnis.', next: 13, glossar: ['kontingent','notwendig','autonom'] },
+            { id: 13, typ: 'frage', titel: 'Frage 2: Kontingenz', text: 'Die Schulordnung deiner Schule ist kontingent (andere Schulen haben andere Regeln). Was folgt daraus für die Kette?', aufgabe: 'Wähle die richtige Antwort.', optionen: [ { text: 'Sie ist das Fundament – die Kette endet hier.', feedback: '❌ Kontingente Dinge verweisen weiter.', falsch: true }, { text: 'Sie verweist auf einen tieferen Grund (z.B. das Schulgesetz).', feedback: '✅', richtig: true }, { text: 'Ich bin unsicher.', feedback: '💡 Wenn etwas auch anders sein könnte, fragt man: Warum ist es SO?', unsicher: true } ], next: 14, glossar: ['kontingent'] },
+            { id: 14, typ: 'diskussion', titel: 'Diskussion', text: 'Erinnert euch an das Backbeispiel: Ein Kuchen ist im Rezept gegroundet, das Rezept in den Prinzipien der Backkunst.', diskussion: { frage: 'Sind die Prinzipien der Backkunst (Triebmittel, Temperatur, Zutatenverhältnisse) kontingent oder notwendig? Begründet eure Meinung.', hinweis: 'Diskutiert 3 Minuten. Notiert eure Überlegungen.' }, timer: 180, next: 15, glossar: ['kontingent','notwendig'] },
+            { id: 15, typ: 'info', titel: 'Lektion 7', text: 'Jemand fragt genervt: "Warum brauchen wir überhaupt ein Fundament? Können wir nicht einfach immer weiterfragen?"<br><br>Das Problem: Wenn wir immer nur kontingente Gründe angeben, entsteht ein <span class="begriff-hervorgehoben">unendlicher Regress</span>. Jeder Grund verweist auf einen weiteren. Die Kette hat kein Ende – und damit keine letzte Erklärung. Alles bleibt unsicher, alles könnte anders sein. Das ist unbefriedigend, weil wir nie wirklich verstehen, warum etwas letztlich so ist.', illustration: function() { return `<div class="regress-box"><div>❓ Warum?</div><div class="pfeil">⬇️</div><div>Grund 1</div><div class="pfeil">⬇️</div><div>Grund 2</div><div class="pfeil">⬇️</div><div>Grund 3</div><div class="pfeil">⬇️</div><div>...</div></div>`; }, aufgabe: 'Eine besondere Variante des Regresses.', next: 16, glossar: ['regress'] },
+            { id: 16, typ: 'info', titel: 'Lektion 8', text: 'Eine besonders interessante Variante des Regresses ist der <span class="begriff-hervorgehoben">Zirkel</span>. Hier kehrt die Begründung zu ihrem Ausgangspunkt zurück. Das ist wie eine Schlange, die sich in den eigenen Schwanz beißt.<br><br>Beispiel: "Die Bibel ist wahr, weil sie Gottes Wort ist. Dass sie Gottes Wort ist, steht in der Bibel."<br>Oder: "Die Schulordnung gilt, weil die Schulkonferenz sie beschlossen hat. Die Schulkonferenz ist dazu berechtigt, weil es in der Schulordnung steht."<br><br>Ein Zirkel erklärt nichts – er dreht sich nur im Kreis. Trotzdem ist er philosophisch interessant, weil er zeigt, dass manche Begründungssysteme in sich geschlossen sein können.', aufgabe: 'Erst testen wir das Verständnis für Regress...', next: 17, glossar: ['zirkel','regress'] },
+            { id: 17, typ: 'frage', titel: 'Frage 3: Regress', text: 'Jemand erklärt die Schulordnung so: "Die Regel gilt, weil die Schulkonferenz sie beschlossen hat. Die Schulkonferenz wurde vom Schulgesetz ermächtigt. Das Schulgesetz wurde vom Landtag beschlossen. Der Landtag wurde vom Volk gewählt. Das Volk ..." und so weiter. Was liegt hier vor?', aufgabe: 'Wähle die richtige Antwort.', optionen: [ { text: 'Ein Zirkel – die Erklärung kehrt zurück.', feedback: '❌ Das ist kein Zirkel, sondern eine gerade Linie.', falsch: true }, { text: 'Ein unendlicher Regress – die Kette hört nicht auf.', feedback: '✅', richtig: true }, { text: 'Ich bin unsicher.', feedback: '💡 Hört die Kette irgendwann auf oder geht sie immer weiter?', unsicher: true } ], next: 18, glossar: ['regress'] },
+            { id: 18, typ: 'frage', titel: 'Frage 4: Zirkel', text: 'Jemand erklärt: "Die Schulordnung ist gültig, weil sie von der Schulkonferenz beschlossen wurde. Die Schulkonferenz ist befugt, weil es in der Schulordnung steht." Was liegt hier vor?', aufgabe: 'Wähle die richtige Antwort.', optionen: [ { text: 'Ein unendlicher Regress – immer neue Gründe.', feedback: '❌ Es kommen keine neuen Gründe.', falsch: true }, { text: 'Ein Zirkel – die Begründung kehrt zu ihrem Ausgangspunkt zurück.', feedback: '✅', richtig: true }, { text: 'Ich bin unsicher.', feedback: '💡 Folgt die Begründung einer Linie oder kehrt sie zurück?', unsicher: true } ], next: 19, glossar: ['zirkel'] },
+            { id: 19, typ: 'test', titel: 'Mini-Test 2', text: 'Teste dein Verständnis der neuen Begriffe.', test: { fragen: [ { frage: 'Was sind Relata?', optionen: ['Die Beziehung zwischen Grund und Begründetem','Die Glieder einer Grounding-Kette','Eine Art von Regress'], richtig: 1 }, { frage: 'Was ist ein Regress?', optionen: ['Eine endlose Kette von Gründen','Ein Zirkel','Das Fundament der Kette'], richtig: 0 }, { frage: 'Was ist ein Zirkel?', optionen: ['Eine endlose Kette','Eine Begründung, die zu ihrem Ausgangspunkt zurückkehrt','Eine Grounding-Beziehung'], richtig: 1 } ] }, next: 20, glossar: ['relatum','regress','zirkel'] },
+            { id: 20, typ: 'info', titel: 'Lektion 9', text: 'Eine klassische Antwort auf die Frage nach dem Fundament ist der <span class="begriff-hervorgehoben">Theismus</span>. Aber was bedeutet das genau?<br><br>Die Grundidee: Alles, was wir kennen – die Welt, die Naturgesetze, die Materie – ist kontingent. Es könnte anders sein. Also muss es etwas geben, das NICHT kontingent ist, etwas Notwendiges. Dieses notwendige Fundament nennen Theisten "Gott".<br><br>Wichtig: Gott ist hier nicht als eine zusätzliche Ursache gedacht (wie ein besonders mächtiges Wesen, das den Urknall auslöst). Sondern als das, worauf ALLES beruht – ähnlich wie die Schachregeln der Grund für die Züge sind, nicht ihre Ursache.', illustration: function() { return `<div class="denker-portrait"><div class="denker-icon">⚖️</div><div><strong>Thomas von Aquin (1225–1274)</strong><br>Argumentierte, dass die Kontingenz der Welt auf ein notwendiges Wesen verweist.</div></div>`; }, aufgabe: 'Mehr zum Theismus.', next: 21, glossar: ['theismus','notwendig'] },
+            { id: 21, typ: 'info', titel: 'Lektion 10', text: 'Stell dir vor, du spielst ein Computerspiel. Die Figuren im Spiel folgen bestimmten Regeln. Aber die Regeln selbst sind nicht IM Spiel – sie sind im Programmcode gegroundet. Der Code ist das Fundament des Spiels.<br><br>Ähnlich, sagen Theisten, ist Gott das Fundament der Realität. Nicht als eine Figur im Spiel, sondern als das, worauf das ganze "Spiel der Welt" beruht. Gott ist nicht Teil der Welt (sonst bräuchte er selbst einen Grund), sondern ihr Grundprinzip.<br><br>Verschiedene Theisten haben unterschiedliche Vorstellungen: Für manche ist Gott persönlich (wie im Christentum), für andere eher ein unpersönliches Prinzip (wie bei Aristoteles oder Spinoza).', illustration: function() { return `<div class="denker-portrait"><div class="denker-icon">📜</div><div><strong>Avicenna (980–1037)</strong><br>Argumentierte, dass Gott notwendig existiert – sein Wesen ist zu existieren.</div></div>`; }, aufgabe: 'Weiter zur Alternative.', next: 22, glossar: ['theismus'] },
+            { id: 22, typ: 'info', titel: 'Lektion 11', text: 'Das klassische Argument für den Theismus (das "kosmologische Argument") lässt sich so zusammenfassen:<br><br>1. Alles, was wir in der Welt sehen, ist <span class="begriff-hervorgehoben">kontingent</span> – es hätte anders sein können.<br>2. Wenn alles kontingent wäre, hätten wir einen unendlichen Regress (oder einen Zirkel).<br>3. Also muss es etwas Notwendiges geben, das nicht weiter erklärungsbedürftig ist.<br>4. Dieses notwendige Fundament nennen wir Gott.<br><br>Dieses Argument findet sich bei Aristoteles, Avicenna, Thomas von Aquin, Leibniz und vielen anderen.', aufgabe: 'Jetzt die naturalistische Alternative.', next: 23, glossar: ['theismus','notwendig','kontingent'] },
+            { id: 23, typ: 'info', titel: 'Lektion 12', text: 'Der <span class="begriff-hervorgehoben">Naturalismus</span> ist die Gegenposition. Seine Vertreter sagen: Wir brauchen kein übernatürliches Fundament. Die Welt selbst – die Gesamtheit der Naturgesetze, der Materie, der Energie – ist das letzte Fundament.<br><br>Die Stärke des Naturalismus: Er ist sparsam. Er führt keine zusätzlichen Wesenheiten ein. Alles, was wir kennen, ist Teil der Welt. Die Welt ist einfach da – ein "brute fact". Das ist die einfachste Erklärung: Man hört auf zu fragen, wenn man bei der Welt angekommen ist.<br><br>Einwände: Aber die Welt ist kontingent – sie könnte anders sein. Der Naturalist antwortet: Ja, das stimmt. Aber irgendwo muss man aufhören zu fragen. Warum nicht hier? Ist es wirklich besser, ein noch rätselhafteres Wesen (Gott) einzuführen, das selbst nicht erklärt werden kann?<br><br>Berühmte Vertreter: David Hume (1711–1776) argumentierte, dass wir keinen Grund haben, über die Erfahrungswelt hinauszugehen. Auch viele moderne Wissenschaftsphilosophen sind Naturalisten.', illustration: function() { return `<div class="denker-portrait"><div class="denker-icon">🌍</div><div><strong>David Hume (1711–1776)</strong><br>"Warum über die Welt hinausgehen? Die Welt ist genug."</div></div>`; }, aufgabe: 'Jetzt eine wichtige Diskussion.', next: 24, glossar: ['naturalismus'] },
+            { id: 24, typ: 'diskussion', titel: 'Diskussion: Das letzte Fundament', text: 'Ihr habt jetzt zwei Positionen kennengelernt: Theismus und Naturalismus.', diskussion: { frage: 'Der Naturalist sagt: "Die Welt ist ein brute fact – wir müssen irgendwo aufhören zu fragen." Der Theist sagt: "Aber die Welt ist kontingent – sie verweist auf etwas Notwendiges." Wer hat eurer Meinung nach das bessere Argument? Begründet eure Meinung.', hinweis: 'Diskutiert 3 Minuten. Notiert eure Argumente.' }, timer: 180, next: 25, glossar: ['theismus','naturalismus','agnostizismus'] },
+            { id: 25, typ: 'entscheidung', titel: 'Zwischenwahl', text: 'Nach der Diskussion: Was ist deine erste Tendenz?', aufgabe: 'Diese Wahl beeinflusst den weiteren Weg.', optionen: [ { text: 'Naturalismus: Die Welt selbst ist das Fundament.', feedback: 'Du interessierst dich für Naturalismus.', next: 26, pfad: 'naturalismus' }, { text: 'Theismus: Ein notwendiger Grund jenseits der Welt.', feedback: 'Du interessierst dich für Theismus.', next: 27, pfad: 'theismus' }, { text: 'Agnostizismus: Ich weiß es nicht – die Frage ist offen.', feedback: 'Du interessierst dich für Agnostizismus.', next: 28, pfad: 'agnostizismus' } ], glossar: ['naturalismus','theismus','agnostizismus'] },
+            { id: 26, typ: 'info', titel: 'Naturalismus', text: 'Du tendierst zum Naturalismus: Die Welt selbst ist das Fundament.', herausforderung: 'Ein Kritiker sagt: "Wenn die Welt das letzte Fundament ist, dann ist ihre Existenz und ihre Beschaffenheit letztlich grundlos. Aber dann könnte doch alles ganz anders sein – und wir hätten keine Erklärung, warum es gerade SO ist. Müsstest du dann nicht auch akzeptieren, dass es völlig willkürlich ist, dass die Welt existiert?"', aufgabe: 'Diskutiert kurz: Wie könntest du als Naturalist darauf antworten?', next: 29, glossar: ['naturalismus'] },
+            { id: 27, typ: 'info', titel: 'Theismus', text: 'Du tendierst zum Theismus: Ein notwendiges Wesen (Gott) ist das Fundament.', herausforderung: 'Ein Kritiker sagt: "Damit führst du ein zusätzliches Wesen ein, das selbst nicht erklärt werden kann. Du sagst: Gott ist notwendig, sein Wesen schließt Existenz ein. Aber wenn du das akzeptieren kannst – warum kannst du nicht gleich akzeptieren, dass die Welt notwendig ist? Müsstest du dann nicht auch erklären, warum gerade DIESER Gott existiert und kein anderer?"', aufgabe: 'Diskutiert kurz: Wie könntest du als Theist darauf antworten?', next: 29, glossar: ['theismus'] },
+            { id: 28, typ: 'info', titel: 'Agnostizismus', text: 'Du tendierst zum Agnostizismus: Die Frage bleibt offen.', herausforderung: 'Ein Kritiker sagt: "Aber die Frage drängt sich doch auf! Wenn du keine Antwort gibst, lässt du die Frage einfach stehen. Aber dann müsstest du doch konsequenterweise auch bei allen anderen Fragen sagen: \'Weiß ich nicht\' – etwa bei der Frage, ob es Außerirdische gibt. Ist das wirklich befriedigend? Oder müsstest du nicht wenigstens sagen, welche Antwort plausibler ist?"', aufgabe: 'Diskutiert kurz: Wie könntest du als Agnostiker darauf antworten?', next: 29, glossar: ['agnostizismus'] },
+            { id: 29, typ: 'entscheidung', titel: 'Bleibst du dabei?', text: 'Nach der Herausforderung: Stehst du immer noch zu deiner Wahl?', aufgabe: 'Jetzt endgültig wählen.', optionen: [ { text: 'Ja, ich bleibe beim Naturalismus.', feedback: 'Du hast dich für Naturalismus entschieden.', next: 30, pfad: 'naturalismus' }, { text: 'Ja, ich bleibe beim Theismus.', feedback: 'Du hast dich für Theismus entschieden.', next: 30, pfad: 'theismus' }, { text: 'Ja, ich bleibe beim Agnostizismus.', feedback: 'Du hast dich für Agnostizismus entschieden.', next: 30, pfad: 'agnostizismus' }, { text: 'Ich möchte meine Meinung ändern.', feedback: 'Zurück zur Zwischenwahl.', next: 25, pfad: '' } ], glossar: ['naturalismus','theismus','agnostizismus'] },
+            { id: 30, typ: 'abschlusstest', titel: 'Abschlusstest', text: 'Herzlichen Glückwunsch! Du hast die Reise durch die Grundlagen des Grounding abgeschlossen. Beantworte nun die folgenden 12 Fragen, um dein Wissen zu überprüfen.', test: abschlussTest, next: 31, glossar: ['grounding','asymmetrie','transitiv','kontingent','notwendig','regress','zirkel','theismus','naturalismus','agnostizismus'] },
+            { id: 31, typ: 'ergebnis', titel: 'Dein Ergebnis', text: 'PLACEHOLDER', next: 0, glossar: [] }
+        ];
+
+        // History, Zustand
+        let szenenHistory = [];
+        let aktuelleSzene = 0;
+        let antwortGegeben = false;
+        let gewaehlterPfad = '';
+        let testergebnis = null;
+        let currentTimer = null;
+
+        // Hilfsfunktionen
+        function glossarAnzeigen(schluessel) {
+            if (!schluessel || schluessel.length === 0) return '';
+            let html = '<div class="glossar-box"><h4>📖 Begriffe dieser Station</h4>';
+            schluessel.forEach(k => {
+                if (glossar[k]) {
+                    html += `<div class="glossar-eintrag"><strong>${glossar[k].name}:</strong> ${glossar[k].def}</div>`;
+                }
+            });
+            html += '</div>';
+            return html;
+        }
+
+        // Navigation befüllen und aktuell markieren
+        function navigationsRender() {
+            const liste = document.getElementById('szenenListe');
+            if (!liste) return;
+            let html = '';
+            szenen.forEach(sz => {
+                const istAktiv = (sz.id === aktuelleSzene);
+                const titelKurz = sz.titel.length > 20 ? sz.titel.substring(0,18)+'…' : sz.titel;
+                html += `<li><button class="nav-btn ${istAktiv ? 'nav-aktuell' : ''}" data-id="${sz.id}">${sz.id}. ${titelKurz}</button></li>`;
+            });
+            liste.innerHTML = html;
+
+            // Event-Listener für Navigation
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const zielId = parseInt(e.target.getAttribute('data-id'), 10);
+                    if (!isNaN(zielId) && zielId !== aktuelleSzene) {
+                        if (window.currentTimer) clearInterval(window.currentTimer);
+                        szenenHistory.push(aktuelleSzene); // aktuelle in History für Zurück
+                        aktuelleSzene = zielId;
+                        antwortGegeben = false;
+                        szeneRendern();
+                    }
+                });
+            });
+        }
+
+        // Hauptrendern (fast identisch, aber wir rufen navigationsRender nach jedem Update auf)
+        function szeneRendern() {
+            const szene = szenen.find(s => s.id === aktuelleSzene) || szenen[0];
+            const container = document.getElementById('spielWurzel');
+
+            // Platzhalter für Ergebnis
+            let anzeigeText = szene.text;
+            if (aktuelleSzene === 31 && testergebnis !== null) {
+                if (testergebnis.richtig >= 10) {
+                    anzeigeText = `🎉 Glückwunsch! Du hast ${testergebnis.richtig} von 12 Fragen richtig beantwortet. Du hast die Grundlagen des Grounding verstanden!`;
+                } else {
+                    anzeigeText = `Du hast ${testergebnis.richtig} von 12 Fragen richtig beantwortet. Das ist noch nicht ganz sicher. Wiederhole die wichtigsten Inhalte und versuche es dann noch einmal.`;
+                }
+            }
+
+            let illustrationHtml = '';
+            if (szene.illustration) {
+                if (typeof szene.illustration === 'function') {
+                    illustrationHtml = szene.illustration();
+                }
+            }
+
+            const aufgabeHtml = szene.aufgabe ? `<div class="aufgabe">🎯 ${szene.aufgabe}</div>` : '';
+
+            let herausforderungHtml = '';
+            if (szene.herausforderung) {
+                herausforderungHtml = `<div class="pruef-box"><h3>⚠️ Herausforderung</h3><p>${szene.herausforderung}</p></div>`;
+            }
+
+            let timerHtml = '';
+            if (szene.timer) {
+                timerHtml = `<div class="timer-box" id="timerDisplay">${Math.floor(szene.timer/60)}:${(szene.timer%60).toString().padStart(2,'0')}</div>`;
+            }
+
+            let diskussionHtml = '';
+            if (szene.typ === 'diskussion') {
+                diskussionHtml = `<div class="pruef-box"><h3>💬 Diskussion mit deinem Nachbarn</h3><p>${szene.diskussion.frage}</p><div class="aufgabe-blatt">📝 ${szene.diskussion.hinweis}</div>${timerHtml}</div>`;
+            }
+
+            let testHtml = '';
+            if (szene.typ === 'test' && szene.test) {
+                testHtml = `<div class="test-box" id="testBox"><h3>📝 Mini-Test</h3>${szene.test.fragen.map((f, i) => `<div class="test-frage">${i+1}. ${f.frage}</div>${f.optionen.map((opt, j) => `<div class="test-option"><input type="radio" name="minifrage${i}" value="${j}" id="minif${i}o${j}"><label for="minif${i}o${j}">${opt}</label></div>`).join('')}`).join('')}<button class="test-button" id="miniTestAuswerten">Test auswerten</button><div class="test-ergebnis" id="miniTestErgebnis"></div></div>`;
+            }
+
+            let abschlussTestHtml = '';
+            if (szene.typ === 'abschlusstest' && szene.test) {
+                abschlussTestHtml = `<div class="test-box" id="abschlussTestBox"><h3>📝 Abschlusstest (12 Fragen)</h3>${szene.test.fragen.map((f, i) => `<div class="test-frage">${i+1}. ${f.frage}</div>${f.optionen.map((opt, j) => `<div class="test-option"><input type="radio" name="frage${i}" value="${j}" id="f${i}o${j}"><label for="f${i}o${j}">${opt}</label></div>`).join('')}`).join('')}<button class="test-button" id="abschlussTestAuswerten">Test auswerten</button><div class="test-ergebnis" id="abschlussTestErgebnis"></div></div>`;
+            }
+
+            let wiederholungHtml = '';
+            if (aktuelleSzene === 31 && testergebnis !== null && testergebnis.richtig < 10) {
+                wiederholungHtml = `<div class="wiederholung-box"><h3>📚 Wiederholung: Die wichtigsten Inhalte</h3><ul><li><strong>Grounding:</strong> X besteht, WEIL Y besteht. (Beispiel: Schachzug weil Regeln)</li><li><strong>Asymmetrie:</strong> Die Richtung ist festgelegt – nicht umkehrbar.</li><li><strong>Transitivität:</strong> Gründe bilden Ketten (A→B→C ⇒ A→C).</li><li><strong>Relata:</strong> Die Glieder der Kette (Dinge, Regeln, Gesetze...)</li><li><strong>Kontingent:</strong> Könnte anders sein → verweist auf Grund.</li><li><strong>Notwendig:</strong> Kann nicht anders sein → könnte autonom sein.</li><li><strong>Regress:</strong> Endlose Kette – keine Erklärung.</li><li><strong>Zirkel:</strong> Begründung kehrt zurück.</li><li><strong>Drei Positionen:</strong> Naturalismus (Welt als Fundament), Theismus (Gott), Agnostizismus (Frage offen).</li></ul><p style="text-align:center;"><button class="test-button" id="nochmalBtn">Test nochmal versuchen</button></p></div>`;
+            }
+
+            let optionenHtml = '';
+            if (szene.optionen) {
+                optionenHtml = '<div class="optionen">';
+                szene.optionen.forEach((opt, idx) => {
+                    optionenHtml += `<button class="option-btn" data-idx="${idx}">${opt.text}</button>`;
+                });
+                optionenHtml += '</div>';
+            }
+
+            const glossarHtml = glossarAnzeigen(szene.glossar);
+            const weiterSichtbar = (szene.typ === 'info' || szene.typ === 'bilanz' || szene.typ === 'diskussion' || szene.typ === 'test' || szene.typ === 'abschlusstest' || szene.typ === 'ergebnis') ? 'inline-block' : 'none';
+
+            const html = `
+                <div class="header">
+                    <h1>grund·<span>fest</span></h1>
+                    <div class="stand">Szene ${szene.id} – ${szene.titel}</div>
+                </div>
+                <div class="hauptteil">
+                    <div class="lehr-text">${anzeigeText}</div>
+                    ${illustrationHtml}
+                    ${herausforderungHtml}
+                    ${diskussionHtml}
+                    ${testHtml}
+                    ${abschlussTestHtml}
+                    ${wiederholungHtml}
+                    ${aufgabeHtml}
+                    ${optionenHtml}
+                    <div class="rueckmeldung" id="rueckmeldungBereich"></div>
+                    ${glossarHtml}
+                    <div class="steuerung">
+                        <button class="zurueck-btn" id="zurueckBtn" ${szenenHistory.length === 0 ? 'disabled style="opacity:0.5;"' : ''}>↩️ Zurück</button>
+                        <button class="weiter-btn" id="weiterBtn" style="display:${weiterSichtbar};">➡️ Weiter</button>
+                        <button class="reset-btn" id="resetBtn">🌀 Neustart</button>
+                    </div>
+                </div>
+            `;
+            container.innerHTML = html;
+
+            // Timer
+            if (szene.timer) {
+                let timer = szene.timer;
+                const timerDisplay = document.getElementById('timerDisplay');
+                if (window.currentTimer) clearInterval(window.currentTimer);
+                window.currentTimer = setInterval(() => {
+                    timer -= 1;
+                    if (timer <= 0) {
+                        clearInterval(window.currentTimer);
+                        if (timerDisplay) timerDisplay.textContent = "0:00";
+                    } else {
+                        const mins = Math.floor(timer/60);
+                        const secs = timer%60;
+                        if (timerDisplay) timerDisplay.textContent = `${mins}:${secs.toString().padStart(2,'0')}`;
+                    }
+                }, 1000);
+            } else {
+                if (window.currentTimer) clearInterval(window.currentTimer);
+            }
+
+            // Mini-Test Auswertung
+            if (szene.typ === 'test' && szene.test) {
+                document.getElementById('miniTestAuswerten')?.addEventListener('click', () => {
+                    let richtig = 0;
+                    szene.test.fragen.forEach((frage, i) => {
+                        const selected = document.querySelector(`input[name="minifrage${i}"]:checked`);
+                        if (selected && parseInt(selected.value) === frage.richtig) richtig++;
+                    });
+                    const ergebnisDiv = document.getElementById('miniTestErgebnis');
+                    ergebnisDiv.innerHTML = `Du hast ${richtig} von ${szene.test.fragen.length} Fragen richtig beantwortet.`;
+                    if (richtig === szene.test.fragen.length) ergebnisDiv.innerHTML += ' 🎉 Perfekt!';
+                    else ergebnisDiv.innerHTML += ' Schau bei Bedarf ins Glossar.';
+                });
+            }
+
+            // Abschlusstest
+            if (szene.typ === 'abschlusstest' && szene.test) {
+                document.getElementById('abschlussTestAuswerten')?.addEventListener('click', () => {
+                    let richtig = 0;
+                    szene.test.fragen.forEach((frage, i) => {
+                        const selected = document.querySelector(`input[name="frage${i}"]:checked`);
+                        if (selected && parseInt(selected.value) === frage.richtig) richtig++;
+                    });
+                    const ergebnisDiv = document.getElementById('abschlussTestErgebnis');
+                    ergebnisDiv.innerHTML = `Du hast ${richtig} von 12 Fragen richtig beantwortet.`;
+                    testergebnis = { richtig: richtig, gesamt: 12 };
+                    let alleBeantwortet = true;
+                    for (let i = 0; i < 12; i++) {
+                        if (!document.querySelector(`input[name="frage${i}"]:checked`)) {
+                            alleBeantwortet = false;
+                            break;
+                        }
+                    }
+                    if (alleBeantwortet) {
+                        document.getElementById('weiterBtn').style.display = 'inline-block';
+                    } else {
+                        ergebnisDiv.innerHTML += '<br><br>⚠️ Bitte beantworte alle Fragen, bevor du weitergehst.';
+                    }
+                });
+            }
+
+            document.getElementById('nochmalBtn')?.addEventListener('click', () => {
+                if (window.currentTimer) clearInterval(window.currentTimer);
+                szenenHistory.push(aktuelleSzene);
+                aktuelleSzene = 30;
+                antwortGegeben = false;
+                szeneRendern();
+            });
+
+            // Optionen
+            if (szene.optionen) {
+                document.querySelectorAll('.option-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        if (antwortGegeben && szene.typ !== 'entscheidung') return;
+                        const idx = e.target.getAttribute('data-idx');
+                        const opt = szene.optionen[parseInt(idx)];
+                        const fb = document.getElementById('rueckmeldungBereich');
+                        fb.innerHTML = opt.feedback;
+
+                        if (szene.typ === 'entscheidung') {
+                            if (opt.pfad !== undefined) gewaehlterPfad = opt.pfad;
+                            document.querySelectorAll('.option-btn').forEach(b => b.disabled = true);
+                            antwortGegeben = true;
+                            if (window.currentTimer) clearInterval(window.currentTimer);
+                            szenenHistory.push(aktuelleSzene);
+                            aktuelleSzene = opt.next;
+                            antwortGegeben = false;
+                            szeneRendern();
+                            return;
+                        }
+
+                        if (opt.richtig) {
+                            fb.innerHTML = opt.feedback + '<br><br>✅ Sehr gut! 🌟 Klicke auf "Weiter", um fortzufahren.';
+                            document.querySelectorAll('.option-btn').forEach(b => b.disabled = true);
+                            antwortGegeben = true;
+                            document.getElementById('weiterBtn').style.display = 'inline-block';
+                        } else if (opt.falsch) {
+                            fb.innerHTML += '<br><br>❌ Das war nicht ganz richtig. Versuche eine andere Antwort.';
+                            e.target.disabled = true;
+                        } else if (opt.unsicher) {
+                            fb.innerHTML += '<br><br>💡 Versuche eine andere Antwort.';
+                            e.target.disabled = true;
+                        }
+                    });
+                });
+            }
+
+            document.getElementById('weiterBtn')?.addEventListener('click', () => {
+                if (szene.next !== undefined) {
+                    if (window.currentTimer) clearInterval(window.currentTimer);
+                    szenenHistory.push(aktuelleSzene);
+                    aktuelleSzene = szene.next;
+                    antwortGegeben = false;
+                    szeneRendern();
+                }
+            });
+
+            document.getElementById('zurueckBtn')?.addEventListener('click', () => {
+                if (szenenHistory.length > 0) {
+                    if (window.currentTimer) clearInterval(window.currentTimer);
+                    const letzteSzene = szenenHistory.pop();
+                    aktuelleSzene = letzteSzene;
+                    antwortGegeben = false;
+                    szeneRendern();
+                }
+            });
+
+            document.getElementById('resetBtn')?.addEventListener('click', () => {
+                if (window.currentTimer) clearInterval(window.currentTimer);
+                szenenHistory = [];
+                aktuelleSzene = 0;
+                antwortGegeben = false;
+                gewaehlterPfad = '';
+                testergebnis = null;
+                szeneRendern();
+            });
+
+            // Navigation aktualisieren (Markierung)
+            navigationsRender();
+        }
+
+        // Initial
+        navigationsRender();
+        szeneRendern();
+    })();
+</script>
+</body>
+</html>
